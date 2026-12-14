@@ -1,0 +1,117 @@
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  width: min(100%, 62rem);
+  margin: clamp(1rem, 4vw, 3rem) auto 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.login-art {
+  min-height: 33rem;
+  background: #14281d url('/images/catalog-hero.webp') 70% center / cover no-repeat;
+}
+
+.login-panel {
+  align-self: center;
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+
+  h1 {
+    margin: 0;
+    font: 400 clamp(2.5rem, 4.5vw, 3.75rem)/1 var(--serif);
+    letter-spacing: -.06em;
+  }
+}
+
+.login-intro { margin: .65rem 0 1.55rem; color: var(--muted); }
+
+.login-form {
+  display: grid;
+  gap: .45rem;
+
+  label { font-size: .88rem; font-weight: 650; }
+
+  input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-bottom: .5rem;
+    padding: .52rem .7rem;
+    border: 1px solid #cfd5c8;
+    border-radius: .45rem;
+    background: var(--surface);
+    color: inherit;
+  }
+
+  .action-link { justify-content: space-between; margin-top: .25rem; }
+}
+
+.login-view--demo { padding-bottom: 8rem; }
+
+.demo-logins {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  width: min(21rem, calc(100% - 2rem));
+  padding: .85rem .95rem .3rem;
+  border: 1px solid #cdcfcd;
+  border-radius: .65rem;
+  background: #ededec;
+  box-shadow: 0 .45rem 1.6rem #242d2524;
+
+  h2 { margin: 0 0 .15rem; color: var(--forest); font-size: .95rem; }
+}
+
+.demo-login {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  padding-block: .6rem;
+  color: var(--forest);
+
+  + .demo-login { border-top: 1px solid #d8dad8; }
+  strong { font-size: .85rem; }
+
+  &__credentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .08rem .45rem;
+    font-size: .79rem;
+    overflow-wrap: anywhere;
+  }
+
+  button {
+    min-height: 2.25rem;
+    padding: .28rem .45rem;
+    border: 1px solid #c9cdc9;
+    border-radius: .38rem;
+    color: var(--forest);
+    background: var(--surface);
+    font-size: .72rem;
+    font-weight: 650;
+
+    &:hover { background: #dedfdd; }
+  }
+}
+
+@media (max-width: 48rem) {
+  .login-layout { grid-template-columns: minmax(0, 1fr); max-width: 33rem; }
+  .login-art { display: none; }
+}
+
+@media (max-width: 30rem) and (max-height: 42rem) {
+  .login-layout { margin-top: 0; }
+  .login-panel { padding: .85rem 1rem; }
+  .login-intro { margin: .4rem 0 .75rem; }
+  .login-form input { margin-bottom: .25rem; }
+  .demo-logins { padding: .55rem .7rem .15rem; }
+  .demo-login { padding-block: .4rem; }
+}
+
+@media (max-height: 34rem) {
+  .login-view--demo { padding-bottom: 0; }
+  .demo-logins { position: static; width: min(21rem, 100%); margin: 1rem 0 0 auto; }
+}
